@@ -1,5 +1,7 @@
 'use client';
 
+import { PasswordInput } from '../../components/PasswordInput';
+
 import Link from 'next/link';
 import { queueAuthFeedback } from '../../lib/auth-feedback';
 import { useRouter } from 'next/navigation';
@@ -62,8 +64,8 @@ export default function SetPasswordPage() {
       {error ? <div className="mt-7 rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm leading-6 text-red-700" role="alert">{error}</div> : null}
       {!loading && inviteValid ? <form className="mt-7 space-y-5" onSubmit={submit}>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3"><p className="text-sm font-semibold text-emerald-950">{name}</p><p className="mt-1 text-xs text-emerald-900/70">{email}</p></div>
-        <label className="block text-sm font-medium text-slate-700">New password<input required minLength={12} maxLength={72} type="password" autoComplete="new-password" className="dash-field mt-2" value={password} onChange={(event) => setPassword(event.target.value)} /><span className="mt-1.5 block text-xs font-normal text-muted">Use at least 12 characters.</span></label>
-        <label className="block text-sm font-medium text-slate-700">Confirm password<input required minLength={12} maxLength={72} type="password" autoComplete="new-password" className="dash-field mt-2" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></label>
+        <label className="block text-sm font-medium text-slate-700">New password<PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={password} onChange={(event) => setPassword(event.target.value)} /><span className="mt-1.5 block text-xs font-normal text-muted">Use at least 12 characters.</span></label>
+        <label className="block text-sm font-medium text-slate-700">Confirm password<PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></label>
         <button type="submit" disabled={submitting} className="btn-primary w-full rounded-lg px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60">{submitting ? 'Securing your account…' : 'Create password and enter workspace'}</button>
       </form> : null}
       <p className="mt-6 text-xs leading-5 text-muted">This link can be used once and expires automatically. If it no longer works, ask the administrator to send a new invitation.</p>
