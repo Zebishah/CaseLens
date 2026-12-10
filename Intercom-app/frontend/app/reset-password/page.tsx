@@ -1,5 +1,7 @@
 'use client';
 
+import { PasswordInput } from '../../components/PasswordInput';
+
 import Link from 'next/link';
 import { AuthActionSpinner } from '../../components/AuthActionSpinner';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -50,12 +52,12 @@ export default function ResetPasswordPage() {
       {!/^[a-f0-9]{64}$/.test(token) ? <div className="auth-notice" role="status">This reset link is missing or invalid. Request a new one.</div> : (
         <form className="auth-form" aria-busy={submitting} onSubmit={(event) => void submit(event)}>
           <label>New password
-            <input type="password" required minLength={12} maxLength={72} autoComplete="new-password" value={password}
-              onChange={(event) => setPassword(event.target.value)} />
+            <PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" value={password}
+ onChange={(event) => setPassword(event.target.value)} />
           </label>
           <label>Confirm new password
-            <input type="password" required minLength={12} maxLength={72} autoComplete="new-password" value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)} />
+            <PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" value={confirmPassword}
+ onChange={(event) => setConfirmPassword(event.target.value)} />
           </label>
           <button className="product-primary-button" type="submit" disabled={submitting}>
             {submitting ? <><AuthActionSpinner label="Updating password" /> Updating password…</> : 'Reset password'}

@@ -1,5 +1,7 @@
 'use client';
 
+import { PasswordInput } from '../../components/PasswordInput';
+
 import Link from 'next/link';
 import { AuthActionSpinner } from '../../components/AuthActionSpinner';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -113,8 +115,8 @@ export default function VerifyEmailPage() {
         <p className="auth-form-intro">Confirm your account password to request another code. Your password is not saved on this page.</p>
         <label>Email address<input type="email" required autoComplete="email" value={email}
           onChange={event => setEmail(event.target.value.trim())} /></label>
-        <label>Account password<input type="password" required autoComplete="current-password"
-          value={password} onChange={event => setPassword(event.target.value)} /></label>
+        <label>Account password<PasswordInput required autoComplete="current-password"
+ value={password} onChange={event => setPassword(event.target.value)} /></label>
         <button type="submit" className="product-secondary-button" disabled={submitting || remaining > 0}>
           {submitting ? <><AuthActionSpinner label="Sending code" /> Sending…</> : remaining ? `Resend available in ${remaining}s` : 'Send another code'}
         </button>

@@ -1,5 +1,7 @@
 'use client';
 
+import { PasswordInput } from '../../../components/PasswordInput';
+
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppShell } from '../../../components/AppShell';
@@ -36,9 +38,9 @@ export default function SecuritySettingsPage() {
       <p className="mt-2 text-sm leading-6 text-muted">Enter your current password to continue. After changing it, all existing sessions will end and you will need to sign in again.</p>
       {error ? <div role="alert" className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div> : null}
       <form onSubmit={submit} className="mt-6 space-y-5">
-        <label className="block text-sm font-medium text-slate-700">Current password<input type="password" required maxLength={200} autoComplete="current-password" className="dash-field mt-2" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label>
-        <label className="block text-sm font-medium text-slate-700">New password<input type="password" required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /><span className="mt-1.5 block text-xs font-normal text-muted">Use at least 12 characters, up to 72 UTF-8 bytes.</span></label>
-        <label className="block text-sm font-medium text-slate-700">Confirm new password<input type="password" required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></label>
+        <label className="block text-sm font-medium text-slate-700">Current password<PasswordInput required maxLength={200} autoComplete="current-password" className="dash-field mt-2" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label>
+        <label className="block text-sm font-medium text-slate-700">New password<PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /><span className="mt-1.5 block text-xs font-normal text-muted">Use at least 12 characters, up to 72 UTF-8 bytes.</span></label>
+        <label className="block text-sm font-medium text-slate-700">Confirm new password<PasswordInput required minLength={12} maxLength={72} autoComplete="new-password" className="dash-field mt-2" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></label>
         <button type="submit" disabled={saving} className="btn-primary rounded-lg px-4 py-3 text-sm font-semibold disabled:opacity-60">{saving ? 'Changing password…' : 'Change password'}</button>
       </form>
     </section>
