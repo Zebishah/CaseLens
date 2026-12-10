@@ -52,6 +52,8 @@ On-demand Actors keep long AI work outside the webhook request and do not requir
 
 Architecture history: the system first implemented Redis/BullMQ distributed processing with retries, revision-aware deduplication, and worker concurrency, then added the on-demand Apify production path while retaining BullMQ as an alternative. No traffic, latency, or cost metrics are claimed.
 
+For a guide to the maintained architecture, setup, operational evidence, and historical decisions, see the [documentation index](docs/README.md).
+
 ## Repository layout
 
 ```text
