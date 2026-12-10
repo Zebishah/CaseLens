@@ -19,6 +19,13 @@ export default function LoginPage() {
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!checking && !loading && !demoLoading) return;
+    const timer = window.setTimeout(() => setSlow(true), 3000);
+    return () => { window.clearTimeout(timer); setSlow(false); };
+  }, [checking, loading, demoLoading]);
 
   useEffect(() => {
     const reason = new URLSearchParams(window.location.search).get('reason');
@@ -33,18 +40,20 @@ export default function LoginPage() {
 
     void (launchDemo
       ? api.enterDemo().then(() => { queueAuthFeedback('demo-opened'); router.replace('/overview'); })
-      : api.restoreSession().then((session) => {
+      : api.restoreSession({ quick: true }).then((session) => {
           if (session) {
             router.replace('/overview');
           }
         }))
       .catch((err: unknown) => {
-        if (launchDemo) setError(err instanceof ApiError && err.sleeping ? 'The demo service is starting. Please try again in a moment.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+        if (launchDemo) setError(err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0) ? 'The service may still be starting. Please retry the demo below.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+        else setNotice('We could not restore your session yet. You can sign in or open the demo below.');
       })
       .finally(() => setChecking(false));
   }, [router]);
 
   const submit = async () => {
+    if (checking || loading || demoLoading) return;
     setError(null);
     setNotice(null);
     setLoading(true);
@@ -65,7 +74,7 @@ export default function LoginPage() {
         }
       } else if (err instanceof ApiError && err.status === 401) {
         setError('The email or password is incorrect.');
-      } else if (err instanceof ApiError && err.sleeping) {
+      } else if (err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0)) {
         setError('The service is starting. Please try again in a moment.');
       } else {
         setError(err instanceof Error ? err.message : 'Unable to sign in');
@@ -76,6 +85,7 @@ export default function LoginPage() {
   };
 
   const enterDemo = async () => {
+    if (checking || loading || demoLoading) return;
     setError(null);
     setNotice(null);
     setDemoLoading(true);
@@ -96,7 +106,8 @@ export default function LoginPage() {
         <p className="product-eyebrow">YOUR CASELENS WORKSPACE</p>
         <h1>Welcome back.</h1>
         <p className="auth-form-intro">Review HR cases from Intercom and email, match employees to the conversation, and check related case history.</p>
-        {checking ? <div className="auth-notice" role="status">Checking your existing session…</div> : null}
+        {checking ? <div className="auth-notice" role="status"><AuthActionSpinner label="Connecting to CaseLens" /> {slow ? "The service may be waking up. Checking access…" : "Connecting to CaseLens…"}</div> : null}
+        {(loading || demoLoading) && slow ? <div className="auth-notice" role="status">The service may be waking up. This can take about a minute. Your request is still in progress.</div> : null}
         {notice && !checking ? <div className="auth-notice" role="status">{notice}</div> : null}
         {error ? <div className="auth-error" role="alert">{error}</div> : null}
         <form className="auth-form" aria-busy={loading || checking || demoLoading} onSubmit={(event) => { event.preventDefault(); void submit(); }}>
