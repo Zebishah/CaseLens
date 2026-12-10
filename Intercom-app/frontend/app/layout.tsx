@@ -3,6 +3,8 @@ import localFont from 'next/font/local';
 import './globals.css';
 import './product-system.css';
 import './assistant.css';
+import './auth-feedback.css';
+import { AuthFeedback } from '../components/AuthFeedback';
 import { HRIntelligenceAssistant } from '../components/HRIntelligenceAssistant';
 
 const bodyFont = localFont({
@@ -43,7 +45,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`} data-scroll-behavior="smooth">
-      <body className="antialiased">{children}<HRIntelligenceAssistant /></body>
+      <body className="antialiased">{children}<AuthFeedback /><HRIntelligenceAssistant /></body>
     </html>
   );
 }

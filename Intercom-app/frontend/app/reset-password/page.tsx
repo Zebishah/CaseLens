@@ -23,6 +23,7 @@ export default function ResetPasswordPage() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     if (password !== confirmPassword) { setError('Passwords do not match.'); return; }
     setSubmitting(true);
     setError('');
@@ -41,13 +42,13 @@ export default function ResetPasswordPage() {
     <p className="product-eyebrow">SECURE ACCOUNT RECOVERY</p>
     <h1>{complete ? 'Password updated.' : 'Create a new password.'}</h1>
     {complete ? <>
-      <p className="auth-form-intro">Your password has been changed and previous sessions have been signed out.</p>
+      <p className="auth-notice" role="status">Your password has been changed and previous sessions have been signed out.</p>
       <Link href="/login" className="product-primary-button">Return to sign in</Link>
     </> : <>
       <p className="auth-form-intro">Choose a new password. The reset link is valid for 30 minutes and can be used only once.</p>
       {error ? <div className="auth-error" role="alert">{error}</div> : null}
       {!/^[a-f0-9]{64}$/.test(token) ? <div className="auth-notice" role="status">This reset link is missing or invalid. Request a new one.</div> : (
-        <form className="auth-form" onSubmit={(event) => void submit(event)}>
+        <form className="auth-form" aria-busy={submitting} onSubmit={(event) => void submit(event)}>
           <label>New password
             <input type="password" required minLength={12} maxLength={72} autoComplete="new-password" value={password}
               onChange={(event) => setPassword(event.target.value)} />
