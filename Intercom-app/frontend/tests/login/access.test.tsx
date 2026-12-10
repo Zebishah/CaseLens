@@ -75,13 +75,19 @@ describe('login and recruiter access', () => {
     render(<LoginPage />);
 
     const password = await screen.findByLabelText('Password');
-    const toggle = screen.getByRole('button', { name: 'Show' });
+    const toggle = screen.getByRole('button', { name: 'Show password' });
     expect(password).toHaveAttribute('type', 'password');
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(toggle.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
 
     await user.click(toggle);
     expect(password).toHaveAttribute('type', 'text');
-    expect(screen.getByRole('button', { name: 'Hide' })).toHaveAttribute('aria-pressed', 'true');
+    const hide = screen.getByRole('button', { name: 'Hide password' });
+    expect(hide).toHaveAttribute('aria-pressed', 'true');
+    expect(hide.textContent).toBe('');
+    await user.click(hide);
+    expect(password).toHaveAttribute('type', 'password');
+    expect(apiMocks.login).not.toHaveBeenCalled();
   });
   it('redirects verification-required sign-ins to the dedicated OTP page', async () => {
     const user = userEvent.setup();

@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { ApiError, api } from '../../lib/api';
 import { queueAuthFeedback } from '../../lib/auth-feedback';
 import { AuthShell } from '../../components/AuthShell';
-import { ArrowIcon, SignalIcon } from '../../components/landing/LandingIcons';
+import { ArrowIcon, SignalIcon, PasswordVisibilityIcon } from '../../components/landing/LandingIcons';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -112,7 +112,7 @@ export default function LoginPage() {
         {error ? <div className="auth-error" role="alert">{error}</div> : null}
         <form className="auth-form" aria-busy={loading || checking || demoLoading} onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           <label>Email address<input required type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={(event) => { setEmail(event.target.value); }} /></label>
-          <label>Password<span className="auth-password-field"><input required type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? 'Hide' : 'Show'}</button></span></label>
+          <label>Password<span className="auth-password-field"><input required type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} disabled={loading || demoLoading} onClick={() => setShowPassword(value => !value)}><PasswordVisibilityIcon visible={showPassword} /></button></span></label>
           <div className="auth-form-links"><span><SignalIcon type="shield" /> Protected workspace</span><Link href="/forgot-password">Forgot password?</Link></div>
           <button type="submit" disabled={loading || checking || demoLoading} className="product-primary-button">{loading ? <><AuthActionSpinner label="Signing in" /> Signing in…</> : <>Sign in to workspace <ArrowIcon /></>}</button>
         </form>
