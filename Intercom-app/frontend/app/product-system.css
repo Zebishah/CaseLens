@@ -662,9 +662,9 @@
 }
 
 .auth-error {
-  border: 1px solid rgb(var(--primary) / 0.25);
-  color: var(--brand-muted);
-  background: rgb(var(--primary) / 0.05);
+  border: 1px solid rgb(var(--danger) / 0.28);
+  color: rgb(var(--danger));
+  background: rgb(var(--danger) / 0.06);
 }
 
 .auth-back-link {
