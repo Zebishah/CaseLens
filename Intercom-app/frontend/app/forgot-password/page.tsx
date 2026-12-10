@@ -32,11 +32,11 @@ export default function ForgotPasswordPage() {
     <Link href="/login" className="auth-back-link">← Back to sign in</Link>
     <p className="product-eyebrow">ACCOUNT RECOVERY</p>
     <h1>{sent ? 'Check your inbox.' : 'Forgot your password?'}</h1>
-    <p className="auth-form-intro">{sent
+    <p className={sent ? "auth-notice" : "auth-form-intro"} role={sent ? "status" : undefined}>{sent
       ? 'If that email belongs to an eligible workspace account, a reset link is on its way. Check spam too. The link expires in 30 minutes.'
       : 'Enter your workspace email address. We will send a secure, one-time reset link if an eligible account exists.'}</p>
     {error ? <div className="auth-error" role="alert">{error}</div> : null}
-    <form className="auth-form" onSubmit={(event) => void submit(event)}>
+    <form className="auth-form" aria-busy={submitting} onSubmit={(event) => void submit(event)}>
       <label>Email address
         <input type="email" required autoComplete="email" maxLength={255} value={email}
           onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" />

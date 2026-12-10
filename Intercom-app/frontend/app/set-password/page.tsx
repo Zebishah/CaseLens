@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { queueAuthFeedback } from '../../lib/auth-feedback';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError, api } from '../../lib/api';
@@ -42,6 +43,7 @@ export default function SetPasswordPage() {
     setSubmitting(true);
     try {
       await api.acceptInvite(token, password);
+      queueAuthFeedback('password-set');
       router.replace('/overview');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'The password could not be saved. Request a new invite if the link expired.');

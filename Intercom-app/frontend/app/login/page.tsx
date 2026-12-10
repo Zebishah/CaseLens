@@ -5,6 +5,7 @@ import { AuthActionSpinner } from '../../components/AuthActionSpinner';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ApiError, api } from '../../lib/api';
+import { queueAuthFeedback } from '../../lib/auth-feedback';
 import { AuthShell } from '../../components/AuthShell';
 import { ArrowIcon, SignalIcon } from '../../components/landing/LandingIcons';
 
@@ -18,6 +19,13 @@ export default function LoginPage() {
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!checking && !loading && !demoLoading) return;
+    const timer = window.setTimeout(() => setSlow(true), 3000);
+    return () => { window.clearTimeout(timer); setSlow(false); };
+  }, [checking, loading, demoLoading]);
 
   useEffect(() => {
     const reason = new URLSearchParams(window.location.search).get('reason');
@@ -31,24 +39,27 @@ export default function LoginPage() {
     }
 
     void (launchDemo
-      ? api.enterDemo().then(() => { router.replace('/overview'); })
-      : api.restoreSession().then((session) => {
+      ? api.enterDemo().then(() => { queueAuthFeedback('demo-opened'); router.replace('/overview'); })
+      : api.restoreSession({ quick: true }).then((session) => {
           if (session) {
             router.replace('/overview');
           }
         }))
       .catch((err: unknown) => {
-        if (launchDemo) setError(err instanceof ApiError && err.sleeping ? 'The demo service is starting. Please try again in a moment.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+        if (launchDemo) setError(err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0) ? 'The service may still be starting. Please retry the demo below.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+        else setNotice('We could not restore your session yet. You can sign in or open the demo below.');
       })
       .finally(() => setChecking(false));
   }, [router]);
 
   const submit = async () => {
+    if (checking || loading || demoLoading) return;
     setError(null);
     setNotice(null);
     setLoading(true);
     try {
       await api.login(email.trim(), password);
+      queueAuthFeedback('signed-in');
       router.replace('/overview');
     } catch (err) {
       if (err instanceof ApiError && err.code === 'EMAIL_VERIFICATION_REQUIRED') {
@@ -63,7 +74,7 @@ export default function LoginPage() {
         }
       } else if (err instanceof ApiError && err.status === 401) {
         setError('The email or password is incorrect.');
-      } else if (err instanceof ApiError && err.sleeping) {
+      } else if (err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0)) {
         setError('The service is starting. Please try again in a moment.');
       } else {
         setError(err instanceof Error ? err.message : 'Unable to sign in');
@@ -74,11 +85,13 @@ export default function LoginPage() {
   };
 
   const enterDemo = async () => {
+    if (checking || loading || demoLoading) return;
     setError(null);
     setNotice(null);
     setDemoLoading(true);
     try {
       await api.enterDemo();
+      queueAuthFeedback('demo-opened');
       router.replace('/overview');
     } catch (err) {
       setError(err instanceof ApiError && err.sleeping ? 'The demo service is starting. Please try again in a moment.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
@@ -93,16 +106,17 @@ export default function LoginPage() {
         <p className="product-eyebrow">YOUR CASELENS WORKSPACE</p>
         <h1>Welcome back.</h1>
         <p className="auth-form-intro">Review HR cases from Intercom and email, match employees to the conversation, and check related case history.</p>
-        {checking ? <div className="auth-notice" role="status">Checking your existing session…</div> : null}
+        {checking ? <div className="auth-notice" role="status"><AuthActionSpinner label="Connecting to CaseLens" /> {slow ? "The service may be waking up. Checking access…" : "Connecting to CaseLens…"}</div> : null}
+        {(loading || demoLoading) && slow ? <div className="auth-notice" role="status">The service may be waking up. This can take about a minute. Your request is still in progress.</div> : null}
         {notice && !checking ? <div className="auth-notice" role="status">{notice}</div> : null}
         {error ? <div className="auth-error" role="alert">{error}</div> : null}
-        <form className="auth-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+        <form className="auth-form" aria-busy={loading || checking || demoLoading} onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           <label>Email address<input required type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={(event) => { setEmail(event.target.value); }} /></label>
           <label>Password<span className="auth-password-field"><input required type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? 'Hide' : 'Show'}</button></span></label>
           <div className="auth-form-links"><span><SignalIcon type="shield" /> Protected workspace</span><Link href="/forgot-password">Forgot password?</Link></div>
-          <button type="submit" disabled={loading || checking} className="product-primary-button">{loading ? <><AuthActionSpinner label="Signing in" /> Signing in…</> : <>Sign in to workspace <ArrowIcon /></>}</button>
+          <button type="submit" disabled={loading || checking || demoLoading} className="product-primary-button">{loading ? <><AuthActionSpinner label="Signing in" /> Signing in…</> : <>Sign in to workspace <ArrowIcon /></>}</button>
         </form>
-        <div className="auth-demo-option"><span className="auth-option-icon"><SignalIcon type="spark" /></span><div><h2>Explore the CaseLens demo</h2><p>Evaluating it for your team or reviewing the project? Explore real product behavior using synthetic cases.</p></div><button type="button" disabled={demoLoading || checking} onClick={() => void enterDemo()} className="product-secondary-button">{demoLoading ? <><AuthActionSpinner label="Opening demo" /> Opening secure demo…</> : <>Enter read-only demo <ArrowIcon /></>}</button></div>
+        <div className="auth-demo-option"><span className="auth-option-icon"><SignalIcon type="spark" /></span><div><h2>Explore the CaseLens demo</h2><p>Evaluating it for your team or reviewing the project? Explore real product behavior using synthetic cases.</p></div><button type="button" disabled={demoLoading || checking || loading} onClick={() => void enterDemo()} className="product-secondary-button">{demoLoading ? <><AuthActionSpinner label="Opening demo" /> Opening secure demo…</> : <>Enter read-only demo <ArrowIcon /></>}</button></div>
         <div className="auth-sales-link"><p>Bringing this to your organization?</p><Link href="/access?intent=customer">Request a product demo <ArrowIcon diagonal /></Link></div>
         <p className="auth-fine-print">Workspace accounts are invitation-based. Product demos use synthetic records; Intercom access is approved separately.</p>
       </div>

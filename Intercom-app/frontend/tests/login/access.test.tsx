@@ -58,6 +58,18 @@ describe('login and recruiter access', () => {
     expect(routerReplace).not.toHaveBeenCalled();
   });
 
+  it('allows manual demo access after a failed initial session check', async () => {
+    const user = userEvent.setup();
+    apiMocks.restoreSession.mockRejectedValueOnce(new Error('Connection timed out'));
+    render(<LoginPage />);
+    expect(await screen.findByText('We could not restore your session yet. You can sign in or open the demo below.')).toBeVisible();
+    expect(apiMocks.restoreSession).toHaveBeenCalledWith({ quick: true });
+    const demo = screen.getByRole('button', { name: 'Enter read-only demo' });
+    expect(demo).toBeEnabled();
+    await user.click(demo);
+    await waitFor(() => expect(routerReplace).toHaveBeenCalledWith('/overview'));
+  });
+
   it('exposes the password visibility toggle as a pressed-state control', async () => {
     const user = userEvent.setup();
     render(<LoginPage />);

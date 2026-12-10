@@ -12,6 +12,7 @@ import {
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3002';
 const DEFAULT_TIMEOUT_MS = 60_000;
 const HEALTH_TIMEOUT_MS = 15_000;
+const LOGIN_SESSION_TIMEOUT_MS = 5_000;
 
 export type AuthSession = {
   token: string;
@@ -103,7 +104,7 @@ const headersFor = (token?: string, json = false): Record<string, string> => {
 
 let refreshInFlight: Promise<AuthSession | null> | null = null;
 
-const refreshSession = (): Promise<AuthSession | null> => {
+const refreshSession = (timeoutMs = DEFAULT_TIMEOUT_MS): Promise<AuthSession | null> => {
   if (refreshInFlight) {
     return refreshInFlight;
   }
@@ -115,7 +116,7 @@ const refreshSession = (): Promise<AuthSession | null> => {
       credentials: 'include',
       cache: 'no-store',
       body: '{}'
-    });
+    }, timeoutMs);
 
     if (response.status === 401) {
       clearAdminToken();
@@ -271,13 +272,13 @@ export const api = {
     return session;
   },
 
-  async restoreSession(): Promise<AuthSession | null> {
+  async restoreSession(options: { quick?: boolean } = {}): Promise<AuthSession | null> {
     const token = getAdminToken();
     const user = getAdminUser();
     if (isAccessTokenUsable(token) && user) {
       return { token: token as string, user };
     }
-    return refreshSession();
+    return refreshSession(options.quick ? LOGIN_SESSION_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
   },
 
   async logout(): Promise<void> {
