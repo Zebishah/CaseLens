@@ -241,7 +241,7 @@ test('recruiter demo exposes the read-only product surface and hides access mana
   }
   await expect(sidebar.getByRole('link', { name: 'Access management' })).toHaveCount(0);
   await expect(sidebar.getByRole('link', { name: 'Reviewer access' })).toBeVisible();
-  await expect(page.getByText('Product demo · Read-only')).toBeVisible();
+  await expect(page.getByText('Reviewer preview · Read-only')).toBeVisible();
 
   await expect(page.getByRole('button', { name: 'Open Intercom inbox' })).toBeVisible();
   await page.getByRole('button', { name: 'Open Intercom inbox' }).click();
@@ -269,7 +269,7 @@ test('recruiter demo exposes the read-only product surface and hides access mana
 
   await page.goto('/operations');
   await expect(page.getByRole('heading', { name: 'Operational health' })).toBeVisible();
-  await expect(page.getByText('Product demo · Read-only.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Reviewer preview · Read-only.', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: /Force replay|Retry write-back|Dispatch pending events/ })).toHaveCount(0);
 
   await page.goto('/evaluation');
