@@ -135,7 +135,7 @@ test('public landing page is usable and passes critical accessibility checks', a
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /HR conversations.*Clearer decisions/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Explore reviewer walkthrough/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Explore reviewer preview/ })).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.filter((violation) => violation.impact === 'critical')).toEqual([]);
   expect(consoleErrors).toEqual([]);
@@ -198,7 +198,7 @@ test('mobile landing navigation and FAQs work without horizontal overflow', asyn
   await expect(mobileNav).toHaveCount(0);
   await expect(page).toHaveURL(/#workflow$/);
   await page.locator('summary').filter({ hasText: 'Can I explore it without connecting company data?' }).click();
-  await expect(page.getByText(/The reviewer walkthrough uses synthetic records in a read-only workspace/)).toBeVisible();
+  await expect(page.getByText(/The reviewer preview uses synthetic records in a read-only workspace/)).toBeVisible();
 });
 
 test('landing engineering CTA opens the public case study and passes axe checks', async ({ page }) => {
@@ -389,7 +389,7 @@ test('mobile workspace and authentication keep the product context usable', asyn
   await page.goto('/login');
   await expect(page.getByRole('heading', { name: /Your inbox has the messages/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Enter read-only demo' }).click();
+  await page.getByRole('button', { name: 'Open reviewer preview' }).click();
   await expect(page).toHaveURL(/overview$/);
   await expect(page.getByRole('navigation', { name: 'Workspace quick actions' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

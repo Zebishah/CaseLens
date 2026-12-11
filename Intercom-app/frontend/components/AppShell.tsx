@@ -324,7 +324,7 @@ export function AppShell({
               <div className="flex items-center gap-3">
                 <span className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 sm:flex">
                   <span className="h-2 w-2 rounded-full bg-success" />
-                  {isAdmin ? 'Admin workspace' : isDemoRecruiterMode ? 'Product demo · Read-only' : 'Read-only reviewer workspace'}
+                  {isAdmin ? 'Admin workspace' : isDemoRecruiterMode ? 'Reviewer preview · Read-only' : 'Read-only reviewer workspace'}
                 </span>
                 <button
                   type="button"

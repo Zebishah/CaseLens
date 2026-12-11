@@ -189,7 +189,7 @@ export const authService = {
     const user = {
       id: created.session.id,
       email: 'demo-reviewer@hr-intelligence.local',
-      name: 'Recruiter Demo',
+      name: 'Reviewer preview',
       role: 'viewer'
     };
     return {

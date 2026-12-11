@@ -96,7 +96,7 @@ function RecruiterOperationsPage() {
           </div>
 
           <section className="dash-panel">
-            <h2 className="text-base font-semibold text-primary">What recruiters can inspect</h2>
+            <h2 className="text-base font-semibold text-primary">What reviewers can inspect</h2>
             <ul className="mt-4 grid gap-3 text-sm leading-6 text-muted sm:grid-cols-3">
               <li className="rounded-xl bg-paper p-4">Whether background work is queued, running, complete, or failed.</li>
               <li className="rounded-xl bg-paper p-4">Whether durable outbox work is clear or waiting for recovery.</li>
