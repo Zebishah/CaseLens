@@ -38,7 +38,7 @@ describe('login and recruiter access', () => {
     const user = userEvent.setup();
     render(<LoginPage />);
 
-    const enterDemo = await screen.findByRole('button', { name: 'Enter read-only demo' });
+    const enterDemo = await screen.findByRole('button', { name: 'Open reviewer preview' });
     await user.click(enterDemo);
 
     await waitFor(() => expect(apiMocks.enterDemo).toHaveBeenCalledOnce());
@@ -64,7 +64,7 @@ describe('login and recruiter access', () => {
     render(<LoginPage />);
     expect(await screen.findByText('We could not restore your session yet. You can sign in or open the demo below.')).toBeVisible();
     expect(apiMocks.restoreSession).toHaveBeenCalledWith({ quick: true });
-    const demo = screen.getByRole('button', { name: 'Enter read-only demo' });
+    const demo = screen.getByRole('button', { name: 'Open reviewer preview' });
     expect(demo).toBeEnabled();
     await user.click(demo);
     await waitFor(() => expect(routerReplace).toHaveBeenCalledWith('/overview'));

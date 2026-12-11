@@ -21,7 +21,7 @@ describe('engineering case study', () => {
 
   it('links recruiters to the demo and avoids sensitive configuration values', () => {
     const { container } = render(<EngineeringPage />);
-    expect(screen.getAllByRole('link', { name: /reviewer walkthrough/i })[0]).toHaveAttribute('href', '/login?mode=demo');
+    expect(screen.getAllByRole('link', { name: /reviewer preview/i })[0]).toHaveAttribute('href', '/login?mode=demo');
     expect(screen.getByRole('link', { name: /Explore live demo/i })).toHaveAttribute('href', '/login?mode=demo');
     expect(container.textContent).not.toMatch(/DATABASE_URL|REDIS_URL|GEMINI_API_KEY|APIFY_API_TOKEN|postgresql:|rediss:\/\//i);
   });

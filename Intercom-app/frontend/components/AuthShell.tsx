@@ -28,7 +28,7 @@ export function AuthShell({ children, mode = 'signin' }: { children: ReactNode; 
             <Image src="/product-screenshots/sarah-identity-resolution.webp" alt="Synthetic Intercom conversation with Case Lense employee matching and related-case evidence" width={1100} height={700} sizes="(max-width: 900px) 90vw, 540px" />
             <span><span>INSIDE THE PRODUCT<strong>Context, right beside the conversation.</strong></span><ArrowIcon diagonal /></span>
           </Link>
-          <div className="auth-audiences"><span><SignalIcon type="person" /> For HR teams and operators</span><Link href="/engineering">Recruiter? Explore the engineering <ArrowIcon diagonal /></Link></div>
+          <div className="auth-audiences"><span><SignalIcon type="person" /> For HR teams and operators</span><Link href="/engineering">Reviewer? Explore the engineering <ArrowIcon diagonal /></Link></div>
         </aside>
         <section id="auth-content" className="auth-form-region" aria-label="Workspace access">{children}</section>
       </div>

@@ -46,7 +46,7 @@ export default function LoginPage() {
           }
         }))
       .catch((err: unknown) => {
-        if (launchDemo) setError(err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0) ? 'The service may still be starting. Please retry the demo below.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+        if (launchDemo) setError(err instanceof ApiError && (err.sleeping || err.status === 408 || err.status === 0) ? 'The service may still be starting. Please retry the demo below.' : 'The reviewer preview is temporarily unavailable. Please try again shortly.');
         else setNotice('We could not restore your session yet. You can sign in or open the demo below.');
       })
       .finally(() => setChecking(false));
@@ -94,7 +94,7 @@ export default function LoginPage() {
       queueAuthFeedback('demo-opened');
       router.replace('/overview');
     } catch (err) {
-      setError(err instanceof ApiError && err.sleeping ? 'The demo service is starting. Please try again in a moment.' : 'The reviewer walkthrough is temporarily unavailable. Please try again shortly.');
+      setError(err instanceof ApiError && err.sleeping ? 'The demo service is starting. Please try again in a moment.' : 'The reviewer preview is temporarily unavailable. Please try again shortly.');
     } finally {
       setDemoLoading(false);
     }
@@ -116,7 +116,7 @@ export default function LoginPage() {
           <div className="auth-form-links"><span><SignalIcon type="shield" /> Protected workspace</span><Link href="/forgot-password">Forgot password?</Link></div>
           <button type="submit" disabled={loading || checking || demoLoading} className="product-primary-button">{loading ? <><AuthActionSpinner label="Signing in" /> Signing in…</> : <>Sign in to workspace <ArrowIcon /></>}</button>
         </form>
-        <div className="auth-demo-option"><span className="auth-option-icon"><SignalIcon type="spark" /></span><div><h2>Explore the CaseLens demo</h2><p>Evaluating it for your team or reviewing the project? Explore real product behavior using synthetic cases.</p></div><button type="button" disabled={demoLoading || checking || loading} onClick={() => void enterDemo()} className="product-secondary-button">{demoLoading ? <><AuthActionSpinner label="Opening demo" /> Opening secure demo…</> : <>Enter read-only demo <ArrowIcon /></>}</button></div>
+        <div className="auth-demo-option"><span className="auth-option-icon"><SignalIcon type="spark" /></span><div><h2>Explore the CaseLens reviewer preview</h2><p>Evaluating it for your team or reviewing the project? Explore real product behavior using synthetic cases.</p></div><button type="button" disabled={demoLoading || checking || loading} onClick={() => void enterDemo()} className="product-secondary-button">{demoLoading ? <><AuthActionSpinner label="Opening demo" /> Opening secure demo…</> : <>Open reviewer preview <ArrowIcon /></>}</button></div>
         <div className="auth-sales-link"><p>Bringing this to your organization?</p><Link href="/access?intent=customer">Request a product demo <ArrowIcon diagonal /></Link></div>
         <p className="auth-fine-print">Workspace accounts are invitation-based. Product demos use synthetic records; Intercom access is approved separately.</p>
       </div>

@@ -96,13 +96,13 @@ export default function EngineeringPage() {
             <div className="max-w-4xl">
               <SectionLabel>Engineering case study</SectionLabel>
               <h1 id="engineering-title" className="mt-5 max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-foreground sm:text-5xl md:text-7xl">Engineering at Case Lense</h1>
-              <p className="mt-6 max-w-3xl text-base leading-7 text-muted md:text-xl md:leading-9">A production-oriented case study in reliable background processing, secure HR workflows, caching, observability, and recruiter-safe demo architecture.</p>
+              <p className="mt-6 max-w-3xl text-base leading-7 text-muted md:text-xl md:leading-9">A production-oriented case study in reliable background processing, secure HR workflows, caching, observability, and reviewer-safe demo architecture.</p>
               <div className="mt-8 flex flex-wrap gap-2 text-xs font-medium text-foreground">
                 {['Current production', 'PostgreSQL source of truth', 'Apify on-demand processing'].map((label) => <span key={label} className="rounded-full border border-primary/15 bg-primary/5 px-3 py-1.5">{label}</span>)}
               </div>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href="#architecture" className="inline-flex min-h-11 items-center rounded-full engineering-primary-action px-5 py-2.5 text-sm font-semibold transition">Read the current architecture <span className="ml-2" aria-hidden="true">↓</span></Link>
-                <Link href="/login?mode=demo" className="inline-flex min-h-11 items-center rounded-full border border-primary/20 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-primary/5">Open the reviewer walkthrough <span className="ml-2" aria-hidden="true">→</span></Link>
+                <Link href="/login?mode=demo" className="inline-flex min-h-11 items-center rounded-full border border-primary/20 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-primary/5">Open the reviewer preview <span className="ml-2" aria-hidden="true">→</span></Link>
               </div>
             </div>
             <div className="mt-16 grid gap-3 border-t border-primary/10 pt-6 text-sm text-muted sm:grid-cols-3">

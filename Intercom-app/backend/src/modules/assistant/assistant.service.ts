@@ -40,7 +40,7 @@ const KNOWLEDGE: KnowledgeArticle[] = [
     suggestedPrompts: ['How does it reduce manual work?', 'Why does it integrate with Intercom?', 'How is sensitive HR data protected?']
   },
   {
-    terms: ['what does the recruiter demo include', 'what does the product walkthrough include', 'recruiter demo', 'reviewer walkthrough', 'demo session', 'demo include'],
+    terms: ['what does the recruiter demo include', 'what does the product walkthrough include', 'recruiter demo', 'reviewer preview', 'reviewer walkthrough', 'demo session', 'demo include'],
     tool: 'getRecruiterDemoHelp',
     answer: 'The product walkthrough is a short-lived, read-only tour of the sanitized Case Lense workspace. It includes organization overview, case operations, employee and store context, related-case evidence, architecture, operational health, and AI quality signals. It does not expose shared passwords, customer data, mutations, or administrator controls.',
     suggestedPrompts: ['How is HR data protected?', 'What can I inspect in a case?']
@@ -102,7 +102,7 @@ const KNOWLEDGE: KnowledgeArticle[] = [
     answer: 'The assistant is read-only, validates structured input, applies authentication and role checks before accessing case data, returns bounded fields, and never exposes tokens, raw provider payloads, SQL, shell access, or arbitrary browsing. Reviewer views use sanitized workspace data.'
   },
   {
-    terms: ['recruiter', 'inspect', 'demo'],
+    terms: ['recruiter', 'reviewer', 'inspect', 'demo'],
     tool: 'getPlatformHelp',
     answer: 'Reviewers can start with the public product story, then use their own read-only workspace session to inspect case operations, directory intelligence, architecture, operational evidence when authorized, and fixture evaluation results. Intercom access is separately invitation-based and uses synthetic records.'
   }

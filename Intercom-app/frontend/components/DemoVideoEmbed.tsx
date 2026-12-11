@@ -14,7 +14,7 @@ export function DemoVideoEmbed({ videoUrl }: { videoUrl: string }) {
         <div className="mt-5 grid gap-2 sm:grid-cols-3">
           {['Conversation arrives', 'Identity + history', 'Review in Intercom'].map((step, index) => <div key={step} className="rounded-lg border border-primary/15 bg-white p-3"><span className="text-xs text-primary">0{index + 1}</span><p className="mt-2 text-xs font-medium leading-5 text-foreground">{step}</p></div>)}
         </div>
-        <p className="mt-5 text-xs leading-5 text-muted">The hosted video is unavailable right now. Product screenshots below provide the same recruiter walkthrough.</p>
+        <p className="mt-5 text-xs leading-5 text-muted">The hosted video is unavailable right now. Product screenshots below provide the same reviewer preview.</p>
       </div>
     );
   }
