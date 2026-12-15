@@ -6,7 +6,7 @@ Do not provision paid services from this document. Use existing external Postgre
 
 ## Production API service
 
-- Build: `cd Intercom-app/backend && npm run build:render`
+- Build: `cd apps/api && npm run build:render`
 - Start: `NODE_ENV=production RUN_API=true JOB_PROCESSING_MODE=apify RUN_WORKERS=false node dist/server.js`
 - Background work: private on-demand Apify Actor runs dispatched by the Render API
 - Supported alternative: `JOB_PROCESSING_MODE=bullmq RUN_WORKERS=true` plus `REDIS_URL`
@@ -55,7 +55,7 @@ See [INTERCOM_DEVELOPER_HUB.md](./INTERCOM_DEVELOPER_HUB.md).
 Apply schema before serving traffic:
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run db:migrate
 npm run db:seed-portfolio
 ```
@@ -68,9 +68,9 @@ After deploying persistent refresh-session validation, users with refresh cookie
 
 ## Render backend settings
 
-Use `Intercom-app/backend` as the service **Root Directory**. Use `npm run build:render` as the **Build Command** and `npm start` as the **Start Command**. The Render build script uses `npm install --include=dev` so deployment remains resilient if Render invokes the command from a workspace where npm does not discover the nested lockfile; the tracked lockfile remains available for normal local and CI installs.
+Use `apps/api` as the service **Root Directory**. Use `npm run build:render` as the **Build Command** and `npm start` as the **Start Command**. The Render build script uses `npm install --include=dev` so deployment remains resilient if Render invokes the command from a workspace where npm does not discover the nested lockfile; the tracked lockfile remains available for normal local and CI installs.
 
-Frontend: deploy `Intercom-app/frontend` with `NEXT_PUBLIC_API_URL` pointing at the API origin. The backend allowlist includes the current portfolio origins (`https://nagumo-hr-intelligence.vercel.app` and `https://hr-intercom.onrender.com`) plus `RENDER_EXTERNAL_URL` for same-service Render deployments. For another frontend domain, add its exact origin to `CORS_ORIGINS` with no trailing slash.
+Frontend: deploy `apps/web` with `NEXT_PUBLIC_API_URL` pointing at the API origin. The backend allowlist includes the current portfolio origins (`https://nagumo-hr-intelligence.vercel.app` and `https://hr-intercom.onrender.com`) plus `RENDER_EXTERNAL_URL` for same-service Render deployments. For another frontend domain, add its exact origin to `CORS_ORIGINS` with no trailing slash.
 
 ## Cold start
 

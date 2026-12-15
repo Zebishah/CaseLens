@@ -19,7 +19,7 @@ await withScriptPgClient(async (client) => {
 
   if (!existing.rows[0]?.exists) {
     throw new Error(
-      'The conversations table does not exist yet. From Intercom-app/backend run: npm run db:push && npm run db:migrate-intercom-sync'
+      'The conversations table does not exist yet. From apps/api run: npm run db:push && npm run db:migrate-intercom-sync'
     );
   }
 

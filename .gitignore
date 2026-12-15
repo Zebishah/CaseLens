@@ -24,8 +24,8 @@ benchmarks/raw/
 **/*.pem
 **/*.key
 # Generated Drizzle artifacts only. Ordered application SQL migrations and
-# their registry are maintained in Intercom-app/backend/scripts/.
-Intercom-app/backend/drizzle/
+# their registry are maintained in apps/api/scripts/.
+apps/api/drizzle/
 
 # Client-era internal notes — not part of the public portfolio
 Intercom-app/docs/

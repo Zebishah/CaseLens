@@ -5,7 +5,7 @@ import { withScriptPgClient } from './pg-script-client.js';
 
 const sqlPath = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  'migrate-portfolio-ingestion-schema.sql'
+  'migrate-intercom-source-revision-schema.sql'
 );
 
 await withScriptPgClient(async (client) => {
@@ -19,11 +19,11 @@ await withScriptPgClient(async (client) => {
 
   if (!existing.rows[0]?.exists) {
     throw new Error(
-      'The conversations table does not exist yet. This database still needs the base schema. From Intercom-app/backend run: npm run db:push && npm run db:migrate-portfolio'
+      'The conversations table does not exist yet. From apps/api run: npm run db:push && npm run db:migrate-intercom-source-revision'
     );
   }
 
   await client.query(readFileSync(sqlPath, 'utf8'));
 });
 
-console.log('Portfolio ingestion schema migration applied');
+console.log('Intercom source revision schema migration applied');

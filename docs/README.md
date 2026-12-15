@@ -25,4 +25,4 @@
 
 Historical findings are not current architecture claims. See [history](history/README.md) for planning and previous hardening records.
 
-The application workspace remains under `Intercom-app/` because its path is part of the existing deployment and CI configuration. The backend's ordered SQL migrations are version-controlled in `Intercom-app/backend/scripts/`; generated Drizzle output is ignored.
+The API and dashboard live in `apps/api` and `apps/web`.

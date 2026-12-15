@@ -22,7 +22,7 @@ Dependency advisories change over time. See `docs/SECURITY.md` for the latest lo
 ## Reproducible local commands
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm ci
 npm run lint
 npm run typecheck
@@ -32,7 +32,7 @@ npm run eval:run
 npm run bench:local
 npm run intercom:canvas-smoke
 
-cd ../frontend
+cd ../web
 npm ci
 npm run lint
 npx tsc --noEmit
@@ -41,7 +41,7 @@ npm run test:e2e
 npm run build
 ```
 
-Raw local benchmark/evaluation JSON is written under `Intercom-app/backend/benchmarks/raw/` and is intentionally gitignored. Record the environment, date, dataset size, commit, and command before quoting a result.
+Raw local benchmark/evaluation JSON is written under `apps/api/benchmarks/raw/` and is intentionally gitignored. Record the environment, date, dataset size, commit, and command before quoting a result.
 
 ## Existing local CPU microbenchmark
 

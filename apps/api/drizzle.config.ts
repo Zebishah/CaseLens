@@ -10,7 +10,7 @@ const loadEnv = (): void => {
   const candidates = [
     path.join(backendRoot, '.env'),
     path.join(process.cwd(), '.env'),
-    path.join(process.cwd(), 'backend', '.env')
+    path.join(process.cwd(), 'apps', 'api', '.env')
   ];
 
   for (const envPath of candidates) {
@@ -36,8 +36,8 @@ if (!databaseUrl) {
     [
       'DATABASE_URL is missing or empty.',
       `Looked for .env in: ${backendRoot}`,
-      'Ensure backend/.env contains: DATABASE_URL=postgresql://user:password@localhost:5432/db_name',
-      'Run commands from the backend folder: cd backend && npm run db:push'
+      'Ensure apps/api/.env contains: DATABASE_URL=postgresql://user:password@localhost:5432/db_name',
+      'Run commands from the backend folder: cd apps/api && npm run db:push'
     ].join('\n')
   );
 }

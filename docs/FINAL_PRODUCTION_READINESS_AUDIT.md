@@ -79,7 +79,7 @@ Both surfaces include an optional YouTube/Vimeo/Loom embed URL for a subtitled g
 ## Remaining limitations
 
 - Single-tenant, environment-scoped workspace design.
-- Access token remains in session storage; CSP/XSS defense remains important. Moving it to an HttpOnly access cookie would require a broader frontend/auth and CSRF review.
+- Access token remains in session storage; CSP/XSS defense remains important. Moving it to an HttpOnly access cookie would require a broader apps/web/auth and CSRF review.
 - CSRF helper is not universal; Bearer access tokens are the primary mutation authorization.
 - The Intercom ingestion path uses durable event state and deterministic jobs, while generic ingestion uses the explicit transactional outbox.
 - Inline mode is convenient for demonstrations but is not equivalent to Apify/BullMQ crash recovery.

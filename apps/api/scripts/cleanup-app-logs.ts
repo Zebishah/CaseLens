@@ -16,7 +16,7 @@ dotenv.config({ path: path.join(backendRoot, '..', '.env') });
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
 if (!databaseUrl) {
-  console.error('DATABASE_URL is missing from backend/.env');
+  console.error('DATABASE_URL is missing from apps/api/.env');
   process.exit(1);
 }
 

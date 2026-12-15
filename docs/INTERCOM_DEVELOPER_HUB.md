@@ -36,7 +36,7 @@ Optional BullMQ worker service:
 Apply:
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run db:migrate
 ```
 
@@ -78,7 +78,7 @@ This Inbox App is the primary operator view. Internal notes are a durable comple
 Contract smoke (never contacts the real workspace):
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run intercom:canvas-smoke
 ```
 
@@ -87,7 +87,7 @@ If the Intercom Developer Hub **Canvas Kit** page renders blank in the browser, 
 ## Live smoke (no writes)
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run intercom:smoke
 ```
 
@@ -119,12 +119,12 @@ Provide these backend values (never `NEXT_PUBLIC_*`):
 
 Commands (do not run with production customer data):
 
-1. `cd Intercom-app/backend && npm run db:migrate` for the ordered migration runner (targeted `db:migrate-*` scripts remain available for controlled repairs)
-2. PostgreSQL via `docker compose up -d` in `Intercom-app/backend`; Redis is optional locally unless testing shared rate limits/caches, and required for the BullMQ worker mode
+1. `cd apps/api && npm run db:migrate` for the ordered migration runner (targeted `db:migrate-*` scripts remain available for controlled repairs)
+2. PostgreSQL via `docker compose up -d` in `apps/api`; Redis is optional locally unless testing shared rate limits/caches, and required for the BullMQ worker mode
 3. `npm run dev` (API, default `http://localhost:3002`)
 4. BullMQ alternative only: same repo with `RUN_WORKERS=true` (or a second process). Production Apify mode dispatches private Actors on demand.
-5. `cd Intercom-app/frontend && npm run dev` (`http://localhost:3001`)
-6. `cd Intercom-app/backend && npm run intercom:smoke`
+5. `cd apps/web && npm run dev` (`http://localhost:3001`)
+6. `cd apps/api && npm run intercom:smoke`
 7. HTTPS tunnel to port 3002 (tool of your choice)
 8. `curl -I https://<host>/webhooks/intercom` → 200
 9. Developer Hub webhook URL `https://<host>/webhooks/intercom`

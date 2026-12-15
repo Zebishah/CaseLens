@@ -1,14 +1,14 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /Intercom-app/backend
+    directory: /apps/api
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     labels:
       - dependencies
   - package-ecosystem: npm
-    directory: /Intercom-app/frontend
+    directory: /apps/web
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

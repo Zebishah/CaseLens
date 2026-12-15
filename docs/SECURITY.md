@@ -27,7 +27,7 @@ Backend credentials—including `INTERCOM_ACCESS_TOKEN`, `INTERCOM_CLIENT_SECRET
 ## Residual risks and honest limitations
 
 - The portfolio deployment is single-tenant. Workspace validation is environment-based, not per-row multi-tenant authorization.
-- Access tokens remain in session storage, so successful same-origin XSS could read them. Moving access tokens to HttpOnly cookies needs a broader CSRF and frontend/auth review.
+- Access tokens remain in session storage, so successful same-origin XSS could read them. Moving access tokens to HttpOnly cookies needs a broader CSRF and apps/web/auth review.
 - The CSRF helper is not wired to every mutation. Bearer JWT is the dashboard's primary authorization; do not claim comprehensive CSRF-token enforcement.
 - Generic ingestion has a transactional outbox. Intercom uses durable event state plus deterministic revision jobs; do not claim every adapter uses the identical outbox path.
 - Inline demo mode intentionally has weaker crash recovery than PostgreSQL + BullMQ worker mode.

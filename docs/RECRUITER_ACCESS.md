@@ -39,7 +39,7 @@ A demo viewer can inspect Overview, sanitized cases, People & stores, and Archit
 Apply the recruiter-access migration once per database:
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run db:migrate-recruiter-access
 ```
 

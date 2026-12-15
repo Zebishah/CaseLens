@@ -10,7 +10,7 @@ The defensible organizational value is centralized case intelligence, reduced re
 
 [View the CaseLens product walkthrough](https://case-lens-amber.vercel.app/)
 
-![CaseLens resolving an employee identity and related cases inside Intercom](Intercom-app/frontend/public/product-screenshots/sarah-identity-resolution.webp)
+![CaseLens resolving an employee identity and related cases inside Intercom](apps/web/public/product-screenshots/sarah-identity-resolution.webp)
 
 ## Platform capabilities
 
@@ -57,8 +57,8 @@ For a guide to the maintained architecture, setup, operational evidence, and his
 ## Repository layout
 
 ```text
-Intercom-app/
-├── backend/
+apps/
+├── api/
 │   ├── src/
 │   │   ├── config/       Environment, database, logging, Redis and provider configuration
 │   │   ├── database/     Drizzle schemas, connection management and startup schema checks
@@ -69,7 +69,7 @@ Intercom-app/
 │   │   └── routes/       API and provider route composition
 │   ├── scripts/          Migrations, seeds, evaluations and integration smoke tests
 │   └── tests/            Unit, integration, contract and end-to-end tests
-└── frontend/
+└── web/
     ├── app/              Next.js App Router pages and route-level error/loading UI
     ├── components/       Workspace, landing-page and product-walkthrough components
     ├── lib/              Typed API, authentication and display utilities
@@ -105,7 +105,7 @@ See [the product audit](docs/PRODUCT_AUDIT.md) for the problem/value matrix and 
 Requirements: Node.js 20+, Docker, and npm.
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 cp .env.example .env
 docker compose up -d
 npm ci
@@ -118,7 +118,7 @@ npm run dev
 In another terminal:
 
 ```bash
-cd Intercom-app/frontend
+cd apps/web
 cp .env.example .env.local
 npm ci
 npm run dev
@@ -129,14 +129,14 @@ The web application runs at `http://localhost:3001`; the API runs at `http://loc
 ## Verification
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run lint
 npm run typecheck
 npm test
 npm run test:coverage
 npm run build
 
-cd ../frontend
+cd ../web
 npm run lint
 npm run typecheck
 npm test

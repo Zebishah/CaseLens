@@ -4,12 +4,12 @@ This folder contains the CaseLens API and its Next.js reviewer/operator dashboar
 
 ## Projects
 
-- [`backend/`](backend/README.md): Express API, PostgreSQL persistence, Intercom/Apify integrations, Actor runtime, and migration/evaluation scripts.
-- [`frontend/`](frontend/): Next.js App Router application for cases, reviewer access, architecture, and operational summaries.
+- [`apps/api/`](api/README.md): Express API, PostgreSQL persistence, Intercom/Apify integrations, Actor runtime, and migration/evaluation scripts.
+- [`apps/web/`](web/): Next.js App Router application for cases, reviewer access, architecture, and operational summaries.
 
 ## Local development
 
-Follow the [backend setup](backend/README.md#development-setup) and configure the web app's `NEXT_PUBLIC_API_URL` for the local API. Run the frontend checks from `frontend/`:
+Follow the [backend setup](api/README.md#development-setup) and configure the web app's `NEXT_PUBLIC_API_URL` for the local API. Run the frontend checks from `apps/web/`:
 
 ```bash
 npm ci

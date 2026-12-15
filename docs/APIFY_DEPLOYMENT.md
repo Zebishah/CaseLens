@@ -4,7 +4,7 @@ The production background architecture uses private, on-demand Apify Actors disp
 
 ## Actor location and job contract
 
-The Actor definition is `Intercom-app/backend/.actor/actor.json`. Its Docker context is the backend package, and its entry point is the compiled `src/actor/main.ts`. The Actor does not start an HTTP server, use Standby, use a browser, or write case data to an Apify Dataset. It reads its input from the run's default key-value store and writes only safe status metadata to that store's `OUTPUT` record.
+The Actor definition is `apps/api/.actor/actor.json`. Its Docker context is the backend package, and its entry point is the compiled `src/actor/main.ts`. The Actor does not start an HTTP server, use Standby, use a browser, or write case data to an Apify Dataset. It reads its input from the run's default key-value store and writes only safe status metadata to that store's `OUTPUT` record.
 
 Supported inputs are validated by a strict Zod discriminated union:
 
@@ -71,7 +71,7 @@ No Apify variables or secrets belong in the frontend environment.
 Apply the ordered repository migrations to the production database after reviewing the migration database URL:
 
 ```bash
-cd Intercom-app/backend
+cd apps/api
 npm run db:migrate
 ```
 
@@ -80,7 +80,7 @@ The ordered migration includes `intelligence_actor_runs` and `refresh_sessions`.
 ## Rollout and manual smoke test
 
 1. Create a **private** Actor named `hr-intelligence-worker` in the existing Apify account.
-2. Connect the repository and set the Actor source directory to `Intercom-app/backend`; use `.actor/actor.json` and its backend Docker context.
+2. Connect the repository and set the Actor source directory to `apps/api`; use `.actor/actor.json` and its backend Docker context.
 3. Configure the Actor environment and secrets listed above. Do not configure Standby.
 4. Build the Actor and confirm the Docker image completes successfully.
 5. Manually run `{"type":"intelligence","conversationId":<safe test ID>,"intercomId":"<test Intercom ID>","skipSync":true,"forceReprocess":false,"skipPeerRefresh":true}` against an approved test/demo conversation. Confirm the Actor output contains only safe metadata and the conversation reaches `READY` in the HR application.
