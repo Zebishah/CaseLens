@@ -60,7 +60,7 @@
     "helmet": "^8.0.0",
     "ioredis": "^5.4.2",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.1",
+    "pg": "^8.23.1",
     "pgvector": "^0.2.1",
     "read-excel-file": "^9.3.10",
     "swagger-jsdoc": "^6.2.8",
